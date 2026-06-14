@@ -4,11 +4,29 @@ Unsigned builds still run, but macOS Gatekeeper and Windows SmartScreen warn
 users (and the macOS install-script binary needs `xattr -d com.apple.quarantine`,
 which `install.sh` already does). Signing removes those warnings.
 
-The release workflow (`.github/workflows/release.yml`) already reads the Apple
-secrets below and passes them to `tauri-action`, which signs **and notarizes**
-the macOS app and signs the bundled backend sidecar inside it. You only need to
-add the secrets — the certificate material must come from your own developer
-accounts; it cannot be generated here.
+By default the release workflow builds **unsigned** installers. To sign macOS
+builds you add the secrets below **and** re-wire them into the Tauri build step
+(they're deliberately not wired by default, because `tauri-action` attempts
+signing whenever `APPLE_CERTIFICATE` is merely *defined* — even empty — which
+breaks the build when no cert exists). The certificate material must come from
+your own developer accounts; it cannot be generated here.
+
+After adding the secrets, restore the `env:` block on the
+"Build + upload Tauri app to the release" step in `release.yml`:
+
+```yaml
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+```
+
+`tauri-action` then signs **and notarizes** the macOS app and signs the bundled
+backend sidecar inside it.
 
 ## macOS (Apple Developer account required)
 
