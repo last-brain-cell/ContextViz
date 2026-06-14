@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ── ContextViz design system ──────────────────────────────────────────────
+   A dark "observatory" aesthetic: near-black ink, a cyan signal accent, and a
+   per-category color scale used by the Context X-ray. Numbers are monospace.
+*/
+@theme {
+  --color-ink: #090b0f;
+  --color-ink-2: #0e1116;
+  --color-panel: #14171e;
+  --color-panel-2: #1a1e27;
+  --color-line: #262b36;
+  --color-line-2: #323845;
+
+  --color-txt: #e9ebef;
+  --color-mut: #8c93a1;
+  --color-faint: #565d6b;
+
+  --color-accent: #5be9ff;
+  --color-accent-2: #9b8cff;
+  --color-good: #5be9c0;
+  --color-warn: #ffb454;
+  --color-danger: #ff5c7a;
+
+  /* X-ray context categories */
+  --color-cat-system: #6b7280;
+  --color-cat-mcp: #9b8cff;
+  --color-cat-skills: #5bb8ff;
+  --color-cat-memory: #5be9c0;
+  --color-cat-history: #ffb454;
+  --color-cat-tools: #ff6b8a;
+  --color-cat-thinking: #c792ea;
+  --color-cat-images: #7dd3fc;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-txt);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient background: a faint scanner glow + hairline grid. */
+.cv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 60rem at 78% -10%, rgba(91, 233, 255, 0.08), transparent 60%),
+    radial-gradient(50rem 50rem at 8% 110%, rgba(155, 140, 255, 0.07), transparent 55%),
+    var(--color-ink);
+}
+.cv-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

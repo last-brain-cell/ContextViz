@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ContextViz — X-ray your Claude Code context</title>
+    <meta
+      name="description"
+      content="ContextViz visualizes local Claude Code session context: x-ray what fills the window, cache economics, redundancy, and a file time machine — all on your own machine."
+    />
+    <link rel="icon" href="favicon.png" />
+    <style>
+      :root {
+        --bg: #0b0a1f;
+        --panel: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --indigo: #818cf8;
+        --blue: #60a5fa;
+        --emerald: #34d399;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: radial-gradient(120% 90% at 50% -10%, #312e81 0%, #1e1b4b 45%, var(--bg) 100%);
+        color: var(--text);
+        font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        min-height: 100vh;
+      }
+      a { color: var(--indigo); }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+
+      header { text-align: center; padding: 88px 0 40px; }
+      .logo {
+        width: 76px; height: 76px; border-radius: 18px; margin: 0 auto 26px;
+        background: linear-gradient(160deg, #312e81, #1e1b4b);
+        border: 1px solid var(--border);
+        display: flex; align-items: flex-end; justify-content: center; gap: 6px; padding: 16px;
+      }
+      .logo i { display: block; width: 9px; border-radius: 2px; }
+      .logo i:nth-child(1) { height: 40%; background: var(--indigo); }
+      .logo i:nth-child(2) { height: 65%; background: var(--blue); }
+      .logo i:nth-child(3) { height: 92%; background: var(--emerald); }
+      h1 { font-size: 44px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+      h1 span { background: linear-gradient(90deg, var(--indigo), var(--emerald)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .tagline { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 auto; }
+      .badge {
+        display: inline-block; margin-top: 22px; font-size: 13px; color: var(--muted);
+        padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel);
+      }
+
+      .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+      .btn {
+        display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600;
+        text-decoration: none; border: 1px solid var(--border);
+      }
+      .btn.primary { background: linear-gradient(160deg, var(--indigo), #6366f1); color: #0b0a1f; border-color: transparent; }
+      .btn.ghost { color: var(--text); background: var(--panel); }
+
+      section { padding: 30px 0; }
+      h2 { font-size: 24px; margin: 0 0 18px; letter-spacing: -0.01em; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+      .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+      .card h3 { margin: 0 0 6px; font-size: 16px; }
+      .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+      .tab {
+        padding: 8px 16px; border-radius: 10px; border: 1px solid var(--border);
+        background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: 14px;
+      }
+      .tab.active { background: var(--panel); color: var(--text); border-color: var(--indigo); }
+      .install { display: none; }
+      .install.active { display: block; }
+      pre {
+        background: #060514; border: 1px solid var(--border); border-radius: 12px;
+        padding: 16px 18px; overflow-x: auto; margin: 0 0 10px; position: relative;
+      }
+      code { font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c7d2fe; }
+      .hint { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; }
+      .copy {
+        position: absolute; top: 10px; right: 10px; font-size: 12px; color: var(--muted);
+        background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+        padding: 4px 10px; cursor: pointer;
+      }
+
+      .note {
+        margin-top: 22px; font-size: 14px; color: var(--muted);
+        background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      }
+      footer { text-align: center; color: var(--muted); font-size: 14px; padding: 50px 0 70px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo"><i></i><i></i><i></i></div>
+        <h1>X-ray your <span>Claude Code</span> context</h1>
+        <p class="tagline">
+          ContextViz points at your local <code>~/.claude/projects</code> and shows exactly what
+          fills the context window — with cache economics, redundancy, and a file time machine.
+          Everything runs on your machine; nothing leaves it.
+        </p>
+        <div class="badge">Local-only · macOS · Windows · Linux</div>
+        <div class="cta">
+          <a class="btn primary" id="dl-app" href="#download">Download the app</a>
+          <a class="btn ghost" href="#install">Install via terminal</a>
+        </div>
+      </header>
+
+      <section>
+        <div class="grid">
+          <div class="card"><h3>Context X-ray</h3><p>See the system prompt, MCP, skills, CLAUDE.md, history, tool results, thinking, and images — reconciled to the exact per-turn total.</p></div>
+          <div class="card"><h3>Cache economics</h3><p>Cost, dollars saved by prompt caching, hit rate, and a per-turn waterfall.</p></div>
+          <div class="card"><h3>Redundancy Radar</h3><p>Find content you paid to carry more than once, priced by its carry cost.</p></div>
+          <div class="card"><h3>File Time Machine</h3><p>Every version of every file a session touched — diff and restore states git never saw.</p></div>
+          <div class="card"><h3>Subagent explorer</h3><p>The hidden cost of spawned Agent/Task runs: model, peak context, dollars, tool count.</p></div>
+          <div class="card"><h3>Live-tail</h3><p>Go live and watch the X-ray refresh as the active transcript grows.</p></div>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>Install via terminal</h2>
+        <div class="tabs">
+          <button class="tab active" data-os="mac">macOS</button>
+          <button class="tab" data-os="linux">Linux</button>
+          <button class="tab" data-os="win">Windows</button>
+          <button class="tab" data-os="pip">pip / pipx</button>
+        </div>
+
+        <div class="install active" data-os="mac">
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/last-brain-cell/ContextViz/main/install/install.sh | sh</code><button class="copy">Copy</button></pre>
+          <p class="hint">Downloads a dependency-free binary, then run <code>contextviz</code>.</p>
+        </div>
+        <div class="install" data-os="linux">
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/last-brain-cell/ContextViz/main/install/install.sh | sh</code><button class="copy">Copy</button></pre>
+          <p class="hint">Installs to <code>~/.local/bin</code>, then run <code>contextviz</code>.</p>
+        </div>
+        <div class="install" data-os="win">
+          <pre><code>irm https://raw.githubusercontent.com/last-brain-cell/ContextViz/main/install/install.ps1 | iex</code><button class="copy">Copy</button></pre>
+          <p class="hint">Run in PowerShell, then run <code>contextviz</code>.</p>
+        </div>
+        <div class="install" data-os="pip">
+          <pre><code>pipx install contextviz
+contextviz</code><button class="copy">Copy</button></pre>
+          <p class="hint">Requires Python 3.11+. <code>pip install contextviz</code> works too.</p>
+        </div>
+
+        <div class="note">
+          However you install it, ContextViz starts a local server and opens your browser.
+          It only reads your own <code>~/.claude</code> data and never sends it anywhere.
+        </div>
+      </section>
+
+      <section id="download">
+        <h2>Download the app</h2>
+        <p class="tagline" style="margin:0 0 18px; text-align:left;">
+          Native installers — double-click to run, no Python or Node required.
+        </p>
+        <div class="cta" style="justify-content:flex-start;">
+          <a class="btn primary" data-rel="mac" href="#">macOS (.dmg)</a>
+          <a class="btn ghost" data-rel="win" href="#">Windows (.exe)</a>
+          <a class="btn ghost" data-rel="linux-appimage" href="#">Linux (.AppImage)</a>
+          <a class="btn ghost" data-rel="linux-deb" href="#">Linux (.deb)</a>
+        </div>
+        <p class="hint" style="margin-top:14px;">
+          All builds live on the
+          <a id="releases-link" href="https://github.com/last-brain-cell/ContextViz/releases/latest">latest release</a>.
+        </p>
+      </section>
+
+      <footer>
+        ContextViz · open source ·
+        <a href="https://github.com/last-brain-cell/ContextViz">GitHub</a>
+      </footer>
+    </div>
+
+    <script>
+      // Repo can be overridden at build time by replacing this constant.
+      var REPO = "last-brain-cell/ContextViz";
+      var LATEST = "https://github.com/" + REPO + "/releases/latest";
+
+      document.querySelectorAll(".tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var os = tab.dataset.os;
+          document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("active", t === tab); });
+          document.querySelectorAll(".install").forEach(function (p) { p.classList.toggle("active", p.dataset.os === os); });
+        });
+      });
+
+      document.querySelectorAll(".copy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var code = btn.previousElementSibling.innerText;
+          navigator.clipboard.writeText(code).then(function () {
+            btn.innerText = "Copied"; setTimeout(function () { btn.innerText = "Copy"; }, 1400);
+          });
+        });
+      });
+
+      // Auto-detect OS for the hero button label.
+      var ua = navigator.userAgent;
+      var heroOs = /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : "linux";
+      var heroTab = document.querySelector('.tab[data-os="' + heroOs + '"]');
+      if (heroTab) heroTab.click();
+
+      // Point download buttons + link at the latest release.
+      document.getElementById("releases-link").href = LATEST;
+      document.getElementById("dl-app").href = "#download";
+      document.querySelectorAll("[data-rel]").forEach(function (a) { a.href = LATEST; });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "contextviz-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ContextViz desktop app (Tauri shell around the bundled backend)",
+  "scripts": {
+    "tauri": "tauri",
+    "icon": "tauri icon src-tauri/icons/app-icon.png",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ContextViz",
+  "version": "0.1.0",
+  "identifier": "com.contextviz.app",
+  "build": {
+    "frontendDist": "dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ContextViz",
+        "width": 1280,
+        "height": 832,
+        "minWidth": 880,
+        "minHeight": 600,
+        "resizable": true,
+        "url": "index.html"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "app", "nsis", "appimage", "deb"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": ["binaries/contextviz-backend"],
+    "category": "DeveloperTool",
+    "shortDescription": "Visualize local Claude Code session context",
+    "longDescription": "ContextViz reads your local Claude Code sessions and visualizes how context is spent."
+  }
+}
