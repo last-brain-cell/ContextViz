@@ -11,6 +11,7 @@ import SessionTimeline from "@/components/timeline/SessionTimeline";
 import SubagentExplorer from "@/components/subagents/SubagentExplorer";
 import RedundancyRadar from "@/components/redundancy/RedundancyRadar";
 import FileTimeMachine from "@/components/filehistory/FileTimeMachine";
+import CodebaseGraph from "@/components/graph/CodebaseGraph";
 
 /** The Phase 1 hero: scrub the session and x-ray the context window at each turn. */
 export default function SessionPage() {
@@ -139,6 +140,13 @@ export default function SessionPage() {
       <SubagentExplorer projectId={projectId} sessionId={sessionId} />
 
       <FileTimeMachine projectId={projectId} sessionId={sessionId} />
+
+      <CodebaseGraph
+        queryKey={["graph", "session", projectId, sessionId]}
+        queryFn={() => api.graph(projectId, sessionId)}
+        title="File Access Graph"
+        subtitle={`files Claude touched this session`}
+      />
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <RecommendationsPanel projectId={projectId} sessionId={sessionId} />

@@ -398,3 +398,25 @@ export interface ContextBreakdown {
   usingTiktoken: boolean;
   categories: XrayCategory[];
 }
+
+export interface GraphNode {
+  id: string;
+  label: string;
+  path: string;
+  reads: number;
+  writes: number;
+  totalAccesses: number;
+}
+
+export interface GraphEdge {
+  source: string;
+  target: string;
+  weight: number;
+}
+
+export interface SessionGraph {
+  nodeCount: number;
+  edgeCount: number;
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+}

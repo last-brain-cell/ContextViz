@@ -98,6 +98,17 @@
       .hero-shot { margin: 20px auto 0; }
       .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
       .shot-cap { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+      .new-badge {
+        display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+        text-transform: uppercase; background: linear-gradient(90deg, var(--indigo), var(--emerald));
+        color: #0b0a1f; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-right: 6px;
+      }
+      .rec-badge {
+        display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+        letter-spacing: 0.05em; text-transform: uppercase; color: var(--emerald);
+        border: 1px solid var(--emerald); border-radius: 999px; padding: 2px 9px; margin-left: 8px;
+        vertical-align: middle; opacity: 0.9;
+      }
       footer { text-align: center; color: var(--muted); font-size: 14px; padding: 50px 0 70px; }
     </style>
   </head>
@@ -147,6 +158,10 @@
 
       <section id="screenshots">
         <h2>See it</h2>
+        <div style="margin-bottom: 24px;">
+          <img class="shot" src="shots/cross-project-graph.png" alt="Cross-project file graph — every file Claude touched across all sessions, visualized as a network" />
+          <p class="shot-cap"><span class="new-badge">New</span>Cross-project file graph — every file Claude touched across all your sessions, visualized as a force-directed network.</p>
+        </div>
         <div class="grid2">
           <div>
             <img class="shot" src="shots/dashboard-ledger.png" alt="Impact Ledger dashboard: spend, dollars saved, PRs shipped, and budget forecast" />
@@ -178,9 +193,9 @@
       <section id="install">
         <h2>Install via terminal</h2>
         <div class="tabs">
-          <button class="tab active" data-os="mac">macOS</button>
-          <button class="tab" data-os="linux">Linux</button>
-          <button class="tab" data-os="win">Windows</button>
+          <button class="tab active" data-os="mac">macOS <span class="rec-badge">✓ Recommended</span></button>
+          <button class="tab" data-os="linux">Linux <span class="rec-badge">✓ Recommended</span></button>
+          <button class="tab" data-os="win">Windows <span class="rec-badge">✓ Recommended</span></button>
           <button class="tab" data-os="pip">pip / pipx</button>
         </div>
 
@@ -249,12 +264,20 @@ contextviz</code><button class="copy">Copy</button></pre>
 
       document.querySelectorAll(".copy").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var code = btn.previousElementSibling.innerText;
-          navigator.clipboard.writeText(code).then(function () {
-            btn.innerText = "Copied"; setTimeout(function () { btn.innerText = "Copy"; }, 1400);
-          });
+          var code = btn.previousElementSibling.textContent.trim();
+          function flash() { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy"; }, 1400); }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(code).then(flash, function () { fallback(code); flash(); });
+          } else {
+            fallback(code); flash();
+          }
         });
       });
+      function fallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      }
 
       // Auto-detect OS for the hero button label.
       var ua = navigator.userAgent;

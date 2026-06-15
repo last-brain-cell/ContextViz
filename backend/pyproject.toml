@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contextviz"
-version = "0.1.0"
+version = "0.1.1"
 description = "Visualize local Claude Code session context"
 readme = "../README.md"
 requires-python = ">=3.11"

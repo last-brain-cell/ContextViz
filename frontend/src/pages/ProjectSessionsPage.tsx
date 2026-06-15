@@ -9,8 +9,9 @@ import MemoizationAdvisor from "@/components/memoization/MemoizationAdvisor";
 import FileEvolution from "@/components/filehistory/FileEvolution";
 import SecurityRadar from "@/components/security/SecurityRadar";
 import ErrorIntelligence from "@/components/errors/ErrorIntelligence";
+import CodebaseGraph from "@/components/graph/CodebaseGraph";
 
-type Tab = "sessions" | "insights";
+type Tab = "sessions" | "insights" | "graph";
 
 export default function ProjectSessionsPage() {
   const { projectId = "" } = useParams();
@@ -60,6 +61,9 @@ export default function ProjectSessionsPage() {
             <Count n={insightCount || undefined} />
           )}
         </PageTab>
+        <PageTab active={tab === "graph"} onClick={() => setTab("graph")}>
+          Graph
+        </PageTab>
       </div>
 
       <div className="pt-5">
@@ -82,6 +86,14 @@ export default function ProjectSessionsPage() {
               </div>
             )}
           </>
+        ) : tab === "graph" ? (
+          <CodebaseGraph
+            queryKey={["graph", "project", projectId]}
+            queryFn={() => api.projectGraph(projectId)}
+            title="Project File Graph"
+            subtitle="file co-access aggregated across all sessions"
+            height={560}
+          />
         ) : (
           <>
             <SecurityRadar projectId={projectId} />

@@ -14,6 +14,7 @@ from .. import config
 from ..core import (
     economics,
     filehistory,
+    graph,
     paths,
     recommendations,
     reconstruction,
@@ -226,3 +227,8 @@ async def session_events(project_id: str, session_id: str) -> StreamingResponse:
 @router.get("/projects/{project_id}/sessions/{session_id}/recommendations")
 def session_recommendations(project_id: str, session_id: str) -> dict:
     return recommendations.generate(_load(project_id, session_id))
+
+
+@router.get("/projects/{project_id}/sessions/{session_id}/graph")
+def session_graph(project_id: str, session_id: str) -> dict:
+    return graph.build_graph(_load(project_id, session_id))

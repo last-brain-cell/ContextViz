@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Query
 from ..core import (
     error_intel,
     file_evolution,
+    graph,
     paths,
     pr_autopsy,
     project_redundancy,
@@ -93,3 +94,9 @@ def get_evolution_diff(
 ) -> dict:
     _require_project(project_id)
     return file_evolution.cross_diff((a_session, a_hash, a_ver), (b_session, b_hash, b_ver))
+
+
+@router.get("/projects/{project_id}/graph")
+def project_graph(project_id: str) -> dict:
+    project_dir = _require_project(project_id)
+    return graph.build_project_graph(project_dir)

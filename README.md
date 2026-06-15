@@ -15,6 +15,8 @@ never sends it anywhere.
 
 ![ContextViz — the Context X-ray of a Claude Code session](site/shots/context-xray.png)
 
+![Cross-project file graph — every file Claude touched across all sessions](site/shots/cross-project-graph.png)
+
 ## Features
 
 - **Context X-ray** — see the system prompt, MCP, skills, CLAUDE.md, history, tool
@@ -27,6 +29,8 @@ never sends it anywhere.
   context, dollars, tool count.
 - **Cache economics** — cost, dollars saved by prompt caching, hit rate, and a
   per-turn waterfall.
+- **Cross-project file graph** — every file Claude touched across all sessions,
+  visualized as a force-directed network.
 - **Live-tail** — go live and watch the X-ray refresh as the active transcript grows.
 
 ## How this differs from broad agent dashboards
@@ -48,7 +52,7 @@ Pick whichever is easiest:
 currently **unsigned**, so macOS Gatekeeper / Windows SmartScreen may warn on first
 launch — the terminal installs below avoid that.
 
-**Terminal — one-line install** (downloads a dependency-free binary):
+**Terminal — one-line install** ✅ *recommended — highest success rate* (downloads a dependency-free binary):
 
 ```bash
 # macOS / Linux

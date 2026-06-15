@@ -15,6 +15,7 @@ import type {
   Security,
   Redundancy,
   SessionDetail,
+  SessionGraph,
   SessionSummary,
   SubagentReport,
   Timeline,
@@ -30,6 +31,7 @@ async function getJSON<T>(url: string): Promise<T> {
 
 export const api = {
   ledger: () => getJSON<Ledger>("/api/ledger"),
+  allGraph: () => getJSON<SessionGraph>("/api/graph"),
   projects: () => getJSON<{ projects: Project[] }>("/api/projects").then((d) => d.projects),
   sessions: (projectId: string) =>
     getJSON<{ sessions: SessionSummary[] }>(
@@ -83,6 +85,10 @@ export const api = {
     getJSON<{ hash: string; version: number; content: string }>(
       `/api/projects/${projectId}/sessions/${sessionId}/filehistory/content?hash=${hash}&version=${version}`,
     ),
+  graph: (projectId: string, sessionId: string) =>
+    getJSON<SessionGraph>(`/api/projects/${projectId}/sessions/${sessionId}/graph`),
+  projectGraph: (projectId: string) =>
+    getJSON<SessionGraph>(`/api/projects/${projectId}/graph`),
   restoreVersion: async (
     projectId: string,
     sessionId: string,

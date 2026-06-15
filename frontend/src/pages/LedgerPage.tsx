@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import type { Ledger } from "@/lib/types";
@@ -6,13 +7,17 @@ import { formatCount, formatMoney } from "@/lib/format";
 import { useMeasure } from "@/lib/useMeasure";
 import SavingsCounter from "@/components/economics/SavingsCounter";
 import BudgetForecast from "@/components/ledger/BudgetForecast";
+import CodebaseGraph from "@/components/graph/CodebaseGraph";
+
+type Tab = "overview" | "graph";
 
 export default function LedgerPage() {
+  const [tab, setTab] = useState<Tab>("overview");
   const { data, isLoading, error } = useQuery({ queryKey: ["ledger"], queryFn: api.ledger });
 
   return (
     <div>
-      <div className="mb-7">
+      <div className="mb-5">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-txt">
           Dashboard
         </h1>
@@ -22,14 +27,47 @@ export default function LedgerPage() {
         </p>
       </div>
 
-      {isLoading && <div className="h-64 animate-pulse rounded-2xl border border-line bg-panel/40" />}
-      {error && (
-        <div className="rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
-          {(error as Error).message}
-        </div>
+      {/* Tab bar */}
+      <div className="mb-6 flex items-center gap-1 border-b border-line">
+        <PageTab active={tab === "overview"} onClick={() => setTab("overview")}>Overview</PageTab>
+        <PageTab active={tab === "graph"} onClick={() => setTab("graph")}>Graph</PageTab>
+      </div>
+
+      {tab === "graph" ? (
+        <CodebaseGraph
+          queryKey={["graph", "all"]}
+          queryFn={api.allGraph}
+          title="Cross-project File Graph"
+          subtitle="file co-access aggregated across every project and session"
+          height={600}
+        />
+      ) : (
+        <>
+          {isLoading && <div className="h-64 animate-pulse rounded-2xl border border-line bg-panel/40" />}
+          {error && (
+            <div className="rounded-lg border border-danger/30 bg-danger/5 px-4 py-3 text-sm text-danger">
+              {(error as Error).message}
+            </div>
+          )}
+          {data && <Ledger_ data={data} />}
+        </>
       )}
-      {data && <Ledger_ data={data} />}
     </div>
+  );
+}
+
+function PageTab({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`relative px-4 py-2.5 text-sm font-medium transition-colors ${
+        active ? "text-txt" : "text-mut hover:text-txt"
+      }`}
+    >
+      {children}
+      {active && <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-accent" />}
+    </button>
   );
 }
 
