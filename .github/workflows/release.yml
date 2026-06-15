@@ -136,7 +136,7 @@ jobs:
           # To produce SIGNED macOS builds, add the APPLE_* env vars here — but
           # only once the secrets actually exist. tauri-action attempts signing
           # whenever APPLE_CERTIFICATE is *defined* (even empty), so leaving them
-          # wired to empty secrets breaks the build. See SIGNING.md.
+          # wired to empty secrets breaks the build.
         with:
           projectPath: desktop
           tagName: ${{ github.ref_name }}

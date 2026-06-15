@@ -25,7 +25,7 @@ export default function PrAutopsyPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link to="/ledger" className="text-xs text-mut hover:text-txt">← Impact Ledger</Link>
+        <Link to="/" className="text-xs text-mut hover:text-txt">← Dashboard</Link>
         <div className="mt-1 flex flex-wrap items-center gap-3">
           <h1 className="font-display text-2xl font-semibold tracking-tight text-txt">
             PR #{data.prNumber}

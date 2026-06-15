@@ -9,6 +9,7 @@ description = "Visualize local Claude Code session context"
 readme = "../README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+authors = [{ name = "Naad Dantale", email = "naadkd@gmail.com" }]
 dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",

@@ -152,23 +152,29 @@ function ByProject({ rows, max }: { rows: Ledger["byProject"]; max: number }) {
     <div className="rounded-2xl border border-line bg-panel/50 p-5">
       <h2 className="mb-3 font-display text-sm font-semibold tracking-tight text-txt">Spend by project</h2>
       <div className="space-y-2">
-        {rows.slice(0, 8).map((b) => (
-          <div key={b.label}>
-            <div className="flex items-center justify-between text-[12px]">
-              <span className="truncate text-txt">{b.label}</span>
-              <span className="tabular shrink-0 font-mono text-mut">
-                {formatMoney(b.spend)}
-                {b.prs > 0 && <span className="ml-2 text-faint">{b.prs} PR</span>}
-              </span>
-            </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
-              <div
-                className="h-full rounded-full bg-accent"
-                style={{ width: `${(b.spend / max) * 100}%` }}
-              />
-            </div>
-          </div>
-        ))}
+        {rows.slice(0, 8).map((b) => {
+          const body = (
+            <>
+              <div className="flex items-center justify-between text-[12px]">
+                <span className="truncate text-txt">{b.label}</span>
+                <span className="tabular shrink-0 font-mono text-mut">
+                  {formatMoney(b.spend)}
+                  {b.prs > 0 && <span className="ml-2 text-faint">{b.prs} PR</span>}
+                </span>
+              </div>
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-line">
+                <div className="h-full rounded-full bg-accent" style={{ width: `${(b.spend / max) * 100}%` }} />
+              </div>
+            </>
+          );
+          return b.projectId ? (
+            <Link key={b.label} to={`/project/${b.projectId}`} className="block rounded-md p-1 -m-1 transition-colors hover:bg-panel-2">
+              {body}
+            </Link>
+          ) : (
+            <div key={b.label}>{body}</div>
+          );
+        })}
       </div>
     </div>
   );

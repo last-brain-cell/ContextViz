@@ -91,6 +91,13 @@
         margin-top: 22px; font-size: 14px; color: var(--muted);
         background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
       }
+      .shot {
+        width: 100%; display: block; border-radius: 14px; border: 1px solid var(--border);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      }
+      .hero-shot { margin: 20px auto 0; }
+      .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+      .shot-cap { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
       footer { text-align: center; color: var(--muted); font-size: 14px; padding: 50px 0 70px; }
     </style>
   </head>
@@ -105,20 +112,66 @@
           Everything runs on your machine; nothing leaves it.
         </p>
         <div class="badge">Local-only · macOS · Windows · Linux</div>
-        <div class="cta">
+        <div class="cta" style="align-items: center;">
           <a class="btn primary" id="dl-app" href="#download">Download the app</a>
           <a class="btn ghost" href="#install">Install via terminal</a>
+          <a
+            class="github-button"
+            href="https://github.com/last-brain-cell/ContextViz"
+            data-color-scheme="no-preference: dark; light: dark; dark: dark;"
+            data-icon="octicon-star"
+            data-size="large"
+            data-show-count="true"
+            aria-label="Star last-brain-cell/ContextViz on GitHub"
+            >Star</a
+          >
         </div>
       </header>
+
+      <img
+        class="shot hero-shot"
+        src="shots/context-xray.png"
+        alt="ContextViz — the Context X-ray of a Claude Code session"
+      />
 
       <section>
         <div class="grid">
           <div class="card"><h3>Context X-ray</h3><p>See the system prompt, MCP, skills, CLAUDE.md, history, tool results, thinking, and images — reconciled to the exact per-turn total.</p></div>
-          <div class="card"><h3>Cache economics</h3><p>Cost, dollars saved by prompt caching, hit rate, and a per-turn waterfall.</p></div>
           <div class="card"><h3>Redundancy Radar</h3><p>Find content you paid to carry more than once, priced by its carry cost.</p></div>
           <div class="card"><h3>File Time Machine</h3><p>Every version of every file a session touched — diff and restore states git never saw.</p></div>
           <div class="card"><h3>Subagent explorer</h3><p>The hidden cost of spawned Agent/Task runs: model, peak context, dollars, tool count.</p></div>
+          <div class="card"><h3>Cache economics</h3><p>Cost, dollars saved by prompt caching, hit rate, and a per-turn waterfall.</p></div>
           <div class="card"><h3>Live-tail</h3><p>Go live and watch the X-ray refresh as the active transcript grows.</p></div>
+        </div>
+      </section>
+
+      <section id="screenshots">
+        <h2>See it</h2>
+        <div class="grid2">
+          <div>
+            <img class="shot" src="shots/dashboard-ledger.png" alt="Impact Ledger dashboard: spend, dollars saved, PRs shipped, and budget forecast" />
+            <p class="shot-cap">Impact Ledger — spend, dollars saved, PRs shipped, and a budget forecast.</p>
+          </div>
+          <div>
+            <img class="shot" src="shots/redundancy-radar.png" alt="Redundancy Radar listing content re-fetched more than once, priced by carry cost" />
+            <p class="shot-cap">Redundancy Radar — content you paid to carry more than once, priced by carry cost.</p>
+          </div>
+          <div>
+            <img class="shot" src="shots/file-time-machine.png" alt="File Time Machine showing every saved version of a file with a diff" />
+            <p class="shot-cap">File Time Machine — every version a session saved, with diff and restore.</p>
+          </div>
+          <div>
+            <img class="shot" src="shots/recommendations-cache.png" alt="Ranked recommendations next to cache economics" />
+            <p class="shot-cap">Ranked recommendations alongside cache economics.</p>
+          </div>
+          <div>
+            <img class="shot" src="shots/timeline-subagents.png" alt="Tool timeline and the cost of spawned subagents" />
+            <p class="shot-cap">Tool timeline and the hidden cost of spawned subagents.</p>
+          </div>
+          <div>
+            <img class="shot" src="shots/project-insights.png" alt="Project insights: Security & Secrets Radar, Error Intelligence, Memoization Advisor" />
+            <p class="shot-cap">Project insights — Security Radar, Error Intelligence, Memoization Advisor.</p>
+          </div>
         </div>
       </section>
 
@@ -177,6 +230,9 @@ contextviz</code><button class="copy">Copy</button></pre>
         <a href="https://github.com/last-brain-cell/ContextViz">GitHub</a>
       </footer>
     </div>
+
+    <!-- Official GitHub star widget (Star button + live count). -->
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
 
     <script>
       // Repo can be overridden at build time by replacing this constant.
