@@ -52,7 +52,7 @@ Pick whichever is easiest:
 currently **unsigned**, so macOS Gatekeeper / Windows SmartScreen may warn on first
 launch — the terminal installs below avoid that.
 
-**Terminal — one-line install** ✅ *recommended — highest success rate* (downloads a dependency-free binary):
+**Terminal — one-line install** (downloads a dependency-free binary):
 
 ```bash
 # macOS / Linux
