@@ -14,7 +14,7 @@ export default function LedgerPage() {
     <div>
       <div className="mb-7">
         <h1 className="font-display text-2xl font-semibold tracking-tight text-txt">
-          Impact Ledger
+          Dashboard
         </h1>
         <p className="mt-1 text-sm text-mut">
           What Claude Code cost, what caching saved, and what shipped — across every

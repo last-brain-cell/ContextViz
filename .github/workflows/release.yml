@@ -41,8 +41,8 @@ jobs:
         include:
           - os: macos-14
             triple: aarch64-apple-darwin
-          - os: macos-13
-            triple: x86_64-apple-darwin
+          # macOS Intel (macos-13) dropped: scarce/deprecated GitHub runners.
+          # Intel Mac users can use the pipx install or the universal binary.
           - os: windows-latest
             triple: x86_64-pc-windows-msvc
           - os: ubuntu-22.04

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { RouterProvider, createBrowserRouter } from "react-router-dom";
+import { Navigate, RouterProvider, createBrowserRouter } from "react-router-dom";
 import App from "./App";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectSessionsPage from "./pages/ProjectSessionsPage";
@@ -19,8 +19,9 @@ const router = createBrowserRouter([
     path: "/",
     element: <App />,
     children: [
-      { index: true, element: <ProjectsPage /> },
-      { path: "ledger", element: <LedgerPage /> },
+      { index: true, element: <LedgerPage /> },
+      { path: "projects", element: <ProjectsPage /> },
+      { path: "ledger", element: <Navigate to="/" replace /> },
       { path: "pr/:projectId/:prNumber", element: <PrAutopsyPage /> },
       { path: "project/:projectId", element: <ProjectSessionsPage /> },
       { path: "session/:projectId/:sessionId", element: <SessionPage /> },
